@@ -1,0 +1,21 @@
+name: Simple CI/CD
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  display-readme:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Display README content
+        run: |
+          echo "=== Repository README Content ==="
+          cat README.md
+          echo "=== End of README ==="
